@@ -17,7 +17,8 @@ export function Hero() {
           height={1280}
           className="size-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-brown-deep/70 via-brown-deep/45 to-background" />
+        <div className="absolute inset-0 bg-gradient-to-b from-brown-deep/75 via-brown-deep/65 to-brown-deep/45" />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background" />
       </motion.div>
 
       <span className="bean-float absolute top-1/3 left-[8%] -z-10 size-4 rounded-full bg-butter/40 blur-[1px]" />
