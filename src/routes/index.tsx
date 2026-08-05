@@ -8,6 +8,7 @@ import { MenuSection } from "@/components/site/MenuSection";
 import { Gallery } from "@/components/site/Gallery";
 import { Testimonials } from "@/components/site/Testimonials";
 import { Visit } from "@/components/site/Visit";
+import { Branches } from "@/components/site/Branches";
 import { Contact } from "@/components/site/Contact";
 import { Footer } from "@/components/site/Footer";
 import { MobileBar } from "@/components/site/MobileBar";
@@ -67,6 +68,7 @@ function Index() {
         <MenuSection />
         <Gallery />
         <Testimonials />
+        <Branches />
         <Visit />
         <Contact />
       </main>

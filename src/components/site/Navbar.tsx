@@ -2,14 +2,14 @@ import { useEffect, useState } from "react";
 import { Menu as MenuIcon, X, Coffee } from "lucide-react";
 
 const links = [
-  { href: "#home", label: "Home" },
-  { href: "#about", label: "About" },
-  { href: "#menu", label: "Menu" },
-  { href: "#gallery", label: "Gallery" },
-  { href: "#why", label: "Why Café Béni" },
-  { href: "#reviews", label: "Reviews" },
-  { href: "#visit", label: "Visit Us" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#home", label: "Home" },
+  { href: "/#about", label: "About" },
+  { href: "/#menu", label: "Menu" },
+  { href: "/#gallery", label: "Gallery" },
+  { href: "/#branches", label: "Branches" },
+  { href: "/locations", label: "Locations" },
+  { href: "/#reviews", label: "Reviews" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export function Navbar() {
@@ -33,7 +33,7 @@ export function Navbar() {
         aria-label="Main"
         className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 lg:px-8"
       >
-        <a href="#home" className="flex min-w-0 items-center gap-3">
+        <a href="/#home" className="flex min-w-0 items-center gap-3">
           <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brown text-butter">
             <Coffee className="size-5" aria-hidden="true" />
           </span>
@@ -68,7 +68,7 @@ export function Navbar() {
 
         <div className="flex items-center gap-2">
           <a
-            href="#contact"
+            href="/#contact"
             className="hidden rounded-full bg-brown px-5 py-2.5 text-sm font-semibold text-butter shadow-soft transition-transform duration-300 hover:-translate-y-0.5 hover:bg-brown-deep sm:inline-flex"
           >
             Reserve Table
