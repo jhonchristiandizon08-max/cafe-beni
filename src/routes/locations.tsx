@@ -56,7 +56,7 @@ export const Route = createFileRoute("/locations")({
 function LocationsPage() {
   return (
     <div className="min-h-dvh bg-background">
-      <Navbar />
+      <Navbar solid />
       <main>
         <section className="bg-[var(--gradient-warm)] px-5 pt-36 pb-16 lg:px-8 lg:pt-44">
           <Reveal className="mx-auto max-w-3xl text-center">
