@@ -38,10 +38,14 @@ export function Navbar() {
             <Coffee className="size-5" aria-hidden="true" />
           </span>
           <span className="min-w-0">
-            <span className="block font-display text-lg leading-none text-brown-deep">
+            <span
+              className={`block font-display text-lg leading-none ${scrolled ? "text-brown-deep" : "text-cream"}`}
+            >
               Café Béni
             </span>
-            <span className="block text-[0.6rem] tracking-[0.3em] text-sage-deep uppercase">
+            <span
+              className={`block text-[0.6rem] tracking-[0.3em] uppercase ${scrolled ? "text-sage-deep" : "text-butter"}`}
+            >
               Open 24 Hours
             </span>
           </span>
@@ -52,7 +56,9 @@ export function Navbar() {
             <li key={l.href}>
               <a
                 href={l.href}
-                className="relative text-sm font-medium text-foreground/80 transition-colors hover:text-brown after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-sage after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100"
+                className={`relative text-sm font-medium transition-colors after:absolute after:-bottom-1 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-sage after:transition-transform after:duration-300 hover:after:origin-left hover:after:scale-x-100 ${
+                  scrolled ? "text-foreground/80 hover:text-brown" : "text-cream/90 hover:text-butter"
+                }`}
               >
                 {l.label}
               </a>
@@ -72,7 +78,11 @@ export function Navbar() {
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={open}
-            className="grid size-11 place-items-center rounded-full border border-border bg-card text-brown-deep xl:hidden"
+            className={`grid size-11 place-items-center rounded-full border xl:hidden ${
+              scrolled
+                ? "border-border bg-card text-brown-deep"
+                : "border-cream/30 bg-brown-deep/30 text-cream backdrop-blur-md"
+            }`}
           >
             {open ? <MenuIconSwap open /> : <MenuIconSwap />}
           </button>
