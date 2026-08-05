@@ -3,12 +3,12 @@ import { Coffee, Facebook, Instagram, Twitter } from "lucide-react";
 import { toast } from "sonner";
 
 const quickLinks = [
-  { href: "#about", label: "About" },
-  { href: "#menu", label: "Menu" },
-  { href: "#gallery", label: "Gallery" },
-  { href: "#reviews", label: "Reviews" },
-  { href: "#visit", label: "Visit Us" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#about", label: "About" },
+  { href: "/#menu", label: "Menu" },
+  { href: "/#gallery", label: "Gallery" },
+  { href: "/#branches", label: "Our Branches" },
+  { href: "/locations", label: "Locations" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 const socials = [
@@ -43,7 +43,7 @@ export function Footer() {
             {socials.map((s) => (
               <li key={s.label}>
                 <a
-                  href="#contact"
+                  href="/#contact"
                   aria-label={`Café Béni on ${s.label}`}
                   className="grid size-11 place-items-center rounded-full border border-cream/20 transition-colors duration-300 hover:bg-cream/10"
                 >
