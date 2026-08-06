@@ -49,7 +49,7 @@ export function About() {
           <SectionHeading
             align="left"
             eyebrow="Our Story"
-            title="A neighbourhood café that never closes its door"
+            title="A neighbourhood café that never closes its door."
             description="Café Béni began with a simple idea: a place warm enough to feel like home, quiet enough to finish a thesis, and refined enough to slow down in. We roast for balance, plate with care, and keep the lights on around the clock for the students, makers and night owls of Skytech IT Park."
           />
 
