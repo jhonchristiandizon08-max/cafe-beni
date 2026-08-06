@@ -20,11 +20,40 @@ export type Branch = {
   rating: number;
   isMain?: boolean;
   phone?: string;
+  facebook?: string;
   mapQuery: string;
   coords: { lat: number; lng: number };
 };
 
 export const branches: Branch[] = [
+  {
+    id: "magalang",
+    name: "Café Béni – Magalang",
+    shortName: "Magalang",
+    city: "Magalang",
+    image: branchMagalang,
+    imageAlt: "Café Béni Magalang branch spacious sunlit interior with plants",
+    addressLines: ["Phase 1", "Magalang", "Pampanga"],
+    hours: {
+      kind: "daily",
+      label: "Open Daily · Closes 12:00 AM",
+      opensMinutes: 7 * 60,
+      closesMinutes: 24 * 60,
+    },
+    services: ["Dine-in", "Takeout", "Outdoor Seating", "Free Parking"],
+    highlights: [
+      "Main Branch",
+      "Spacious seating",
+      "Cozy atmosphere",
+      "Family-friendly",
+      "Great coffee and meals",
+    ],
+    rating: 4.6,
+    isMain: true,
+    facebook: "https://www.facebook.com/cafebeni.ph",
+    mapQuery: "Magalang Pampanga Phase 1",
+    coords: { lat: 15.2158, lng: 120.6636 },
+  },
   {
     id: "skytech",
     name: "Café Béni – Skytech IT Park",
@@ -47,14 +76,13 @@ export const branches: Branch[] = [
       "Wheelchair Accessible",
     ],
     highlights: [
-      "Main Branch",
       "Great Coffee",
       "Great Desserts",
       "Perfect for studying",
       "Popular among students and professionals",
     ],
     rating: 4.4,
-    isMain: true,
+    facebook: "https://www.facebook.com/cafebeniskytech.ph",
     mapQuery: "Skytech IT Park MacArthur Highway Mabalacat Pampanga",
     coords: { lat: 15.2213, lng: 120.5747 },
   },
@@ -71,7 +99,7 @@ export const branches: Branch[] = [
       "Angeles City, Pampanga 2009",
     ],
     hours: { kind: "24h", label: "Open 24 Hours" },
-    services: ["Dine-in"],
+    services: ["Dine-in", "Takeout"],
     highlights: [
       "Newly opened branch",
       "Modern interior",
@@ -79,30 +107,18 @@ export const branches: Branch[] = [
       "Perfect for meetings and late-night coffee",
     ],
     rating: 5.0,
+    facebook: "https://www.facebook.com/cafebeniangeles.ph",
     mapQuery: "Pag-Asa Street Jake Gonzales Boulevard Angeles City Pampanga",
     coords: { lat: 15.1583, lng: 120.5896 },
   },
-  {
-    id: "magalang",
-    name: "Café Béni – Magalang",
-    shortName: "Magalang",
-    city: "Magalang",
-    image: branchMagalang,
-    imageAlt: "Café Béni Magalang branch spacious sunlit interior with plants",
-    addressLines: ["Phase 1", "Magalang", "Pampanga"],
-    hours: { kind: "daily", label: "Open Daily · Closes 12:00 AM", opensMinutes: 7 * 60, closesMinutes: 24 * 60 },
-    services: ["Dine-in", "Takeout"],
-    highlights: [
-      "Spacious seating",
-      "Cozy atmosphere",
-      "Family-friendly",
-      "Great coffee and meals",
-    ],
-    rating: 4.6,
-    mapQuery: "Magalang Pampanga Phase 1",
-    coords: { lat: 15.2158, lng: 120.6636 },
-  },
 ];
+
+export const mainBranch: Branch = branches.find((b) => b.isMain) ?? branches[0]!;
+
+export const SOCIALS = {
+  facebook: "https://www.facebook.com/cafebeni.ph",
+  instagram: "https://www.instagram.com/cafebeni.ph/",
+};
 
 export const fullAddress = (b: Branch) => b.addressLines.join(", ");
 

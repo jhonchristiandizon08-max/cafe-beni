@@ -70,7 +70,7 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
         <div className="flex items-center gap-2">
           <a
             href="/#contact"
-            className="hidden rounded-full bg-brown px-5 py-2.5 text-sm font-semibold text-butter shadow-soft transition-transform duration-300 hover:-translate-y-0.5 hover:bg-brown-deep sm:inline-flex"
+            className="hidden rounded-full bg-sage px-5 py-2.5 text-sm font-semibold text-cream shadow-soft transition-transform duration-300 hover:-translate-y-0.5 hover:bg-sage-deep sm:inline-flex"
           >
             Reserve Table
           </a>

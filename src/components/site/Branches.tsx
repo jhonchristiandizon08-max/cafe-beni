@@ -31,7 +31,7 @@ export function Branches({
           <SectionHeading
             eyebrow="Our Branches"
             title="Three homes for your coffee ritual"
-            description="From the 24-hour flagship in Skytech IT Park to our newest city corner in Angeles — same beans, same warmth, three neighbourhoods."
+            description="From our main branch in Magalang to the 24-hour spots in Skytech IT Park and Angeles City — same beans, same warmth, three neighbourhoods."
           />
         )}
 
