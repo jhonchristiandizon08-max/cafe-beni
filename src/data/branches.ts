@@ -113,7 +113,7 @@ export const branches: Branch[] = [
   },
 ];
 
-export const mainBranch = branches.find((b) => b.isMain) ?? branches[0];
+export const mainBranch: Branch = branches.find((b) => b.isMain) ?? branches[0]!;
 
 export const SOCIALS = {
   facebook: "https://www.facebook.com/cafebeni.ph",
