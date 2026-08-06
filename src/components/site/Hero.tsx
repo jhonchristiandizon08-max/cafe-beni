@@ -41,7 +41,8 @@ export function Hero() {
           transition={{ duration: 0.7 }}
           className="inline-flex items-center gap-2 rounded-full border border-butter/40 bg-brown-deep/30 px-4 py-2 text-[0.7rem] tracking-[0.28em] text-butter uppercase backdrop-blur-md"
         >
-          <Star className="size-3.5 fill-butter" aria-hidden="true" /> 4.4 · Skytech IT Park
+          <Star className="size-3.5 fill-butter" aria-hidden="true" /> 4.6 · Three Branches in
+          Pampanga
         </motion.p>
 
         <motion.h1
