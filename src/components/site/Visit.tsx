@@ -1,5 +1,6 @@
 import { Accessibility, Car, Clock, MapPin, ShoppingBag, Trees, UtensilsCrossed } from "lucide-react";
 import { Reveal, SectionHeading } from "./Reveal";
+import { directionsUrl, mainBranch, mapEmbedUrl, mapsSearchUrl } from "@/data/branches";
 
 const features = [
   { icon: Clock, label: "Open 24 Hours" },
@@ -10,8 +11,7 @@ const features = [
   { icon: UtensilsCrossed, label: "Dine-In" },
 ];
 
-export const MAPS_URL =
-  "https://www.google.com/maps/search/?api=1&query=Skytech+IT+Park+MacArthur+Highway+Mabalacat+Pampanga";
+export const MAPS_URL = mapsSearchUrl(mainBranch);
 
 export function Visit() {
   return (
@@ -19,15 +19,15 @@ export function Visit() {
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHeading
           eyebrow="Visit Us"
-          title="Find us in Skytech IT Park"
-          description="Right along MacArthur Highway — easy to reach, easy to park, always open."
+          title="Visit our Main Branch"
+          description="Our home in Magalang, Pampanga — easy to reach, easy to park, always warm."
         />
 
         <div className="mt-14 grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
           <Reveal className="overflow-hidden rounded-[2rem] border border-border shadow-lift">
             <iframe
-              title="Map showing Café Béni in Skytech IT Park, Mabalacat City"
-              src="https://www.google.com/maps?q=Skytech%20IT%20Park%20MacArthur%20Highway%20Mabalacat%20Pampanga&output=embed"
+              title={`Map showing ${mainBranch.name}`}
+              src={mapEmbedUrl(mainBranch)}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               className="h-[380px] w-full lg:h-full lg:min-h-[460px]"
@@ -39,19 +39,19 @@ export function Visit() {
               <span className="grid size-11 place-items-center rounded-2xl bg-butter-soft text-brown">
                 <MapPin className="size-5" aria-hidden="true" />
               </span>
-              <h3 className="mt-5 text-2xl text-brown-deep">Café Béni</h3>
+              <h3 className="mt-5 text-2xl text-brown-deep">{mainBranch.name}</h3>
               <address className="mt-3 text-sm leading-relaxed text-muted-foreground not-italic">
-                5HRM+C6J MacArthur Highway
-                <br />
-                Skytech IT Park
-                <br />
-                Mabalacat City, Pampanga
+                {mainBranch.addressLines.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
               </address>
               <p className="mt-4 text-xs text-sage-deep">
-                Nearby landmark — Skytech IT Park main entrance
+                Main Branch · {mainBranch.hours.label}
               </p>
               <a
-                href={MAPS_URL}
+                href={directionsUrl(mainBranch)}
                 target="_blank"
                 rel="noreferrer"
                 className="mt-6 inline-flex min-h-11 items-center justify-center rounded-full bg-brown px-6 text-sm font-semibold text-butter transition-transform duration-300 hover:-translate-y-0.5"
