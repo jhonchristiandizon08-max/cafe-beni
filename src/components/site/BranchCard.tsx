@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
-import { Check, Clock, Copy, MapPin, Navigation, Phone, Star } from "lucide-react";
+import { Check, Clock, Copy, Facebook, MapPin, Navigation, Phone, Star } from "lucide-react";
 import { toast } from "sonner";
 import {
   directionsUrl,
@@ -163,6 +163,18 @@ export function BranchCard({
             )}
             {copied ? "Copied" : "Copy Address"}
           </button>
+          {branch.facebook && (
+            <a
+              href={branch.facebook}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${branch.name} on Facebook`}
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-semibold text-brown-deep transition-all duration-300 hover:-translate-y-0.5 hover:bg-butter-soft"
+            >
+              <Facebook className="size-4" aria-hidden="true" />
+              Facebook
+            </a>
+          )}
           {branch.phone ? (
             <a
               href={`tel:${branch.phone.replace(/\s/g, "")}`}

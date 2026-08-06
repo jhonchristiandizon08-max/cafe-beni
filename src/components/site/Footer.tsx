@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
-import { Coffee, Facebook, Instagram, Twitter } from "lucide-react";
+import { Coffee, Facebook, Instagram, Navigation } from "lucide-react";
 import { toast } from "sonner";
+import { branches, directionsUrl, SOCIALS } from "@/data/branches";
 
 const quickLinks = [
   { href: "/#about", label: "About" },
@@ -12,9 +13,8 @@ const quickLinks = [
 ];
 
 const socials = [
-  { icon: Instagram, label: "Instagram" },
-  { icon: Facebook, label: "Facebook" },
-  { icon: Twitter, label: "X" },
+  { icon: Facebook, label: "Facebook", href: SOCIALS.facebook },
+  { icon: Instagram, label: "Instagram", href: SOCIALS.instagram },
 ];
 
 export function Footer() {
@@ -37,15 +37,17 @@ export function Footer() {
             <span className="font-display text-xl text-cream">Café Béni</span>
           </div>
           <p className="mt-5 max-w-xs text-sm leading-relaxed">
-            Brewed with passion. Shared with purpose. A cozy 24-hour café in Skytech IT Park.
+            Brewed with passion. Shared with purpose. Three cozy cafés across Pampanga.
           </p>
           <ul className="mt-6 flex gap-3">
             {socials.map((s) => (
               <li key={s.label}>
                 <a
-                  href="/#contact"
+                  href={s.href}
+                  target="_blank"
+                  rel="noreferrer noopener"
                   aria-label={`Café Béni on ${s.label}`}
-                  className="grid size-11 place-items-center rounded-full border border-cream/20 transition-colors duration-300 hover:bg-cream/10"
+                  className="grid size-11 place-items-center rounded-full border border-cream/20 transition-all duration-300 hover:-translate-y-0.5 hover:border-butter hover:bg-cream/10 hover:text-butter"
                 >
                   <s.icon className="size-4" aria-hidden="true" />
                 </a>
@@ -68,17 +70,43 @@ export function Footer() {
         </nav>
 
         <div>
-          <h3 className="text-sm tracking-[0.24em] text-butter uppercase">Hours & Location</h3>
-          <p className="mt-5 text-sm leading-relaxed">
-            Open 24 hours, 7 days a week
-            <br />
-            Kitchen: 7:00 AM – 11:00 PM
-          </p>
-          <address className="mt-4 text-sm leading-relaxed not-italic">
-            5HRM+C6J MacArthur Highway
-            <br />
-            Skytech IT Park, Mabalacat City, Pampanga
-          </address>
+          <h3 className="text-sm tracking-[0.24em] text-butter uppercase">Our Branches</h3>
+          <ul className="mt-5 space-y-5">
+            {branches.map((b) => (
+              <li key={b.id}>
+                <p className="text-sm font-semibold text-cream">
+                  {b.isMain ? `Main Branch – ${b.shortName}` : `${b.shortName} Branch`}
+                </p>
+                <address className="mt-1 text-sm leading-relaxed not-italic">
+                  {b.addressLines.join(", ")}
+                </address>
+                <p className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
+                  <a
+                    href={directionsUrl(b)}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    aria-label={`Get directions to ${b.name}`}
+                    className="inline-flex items-center gap-1.5 text-butter transition-colors hover:text-cream"
+                  >
+                    <Navigation className="size-3.5" aria-hidden="true" />
+                    Get Directions
+                  </a>
+                  {b.facebook && (
+                    <a
+                      href={b.facebook}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      aria-label={`${b.name} on Facebook`}
+                      className="inline-flex items-center gap-1.5 text-butter transition-colors hover:text-cream"
+                    >
+                      <Facebook className="size-3.5" aria-hidden="true" />
+                      Facebook
+                    </a>
+                  )}
+                </p>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div>
@@ -111,7 +139,7 @@ export function Footer() {
 
       <div className="border-t border-cream/15">
         <p className="mx-auto max-w-7xl px-5 py-6 text-center text-xs text-cream/60 lg:px-8">
-          © {new Date().getFullYear()} Café Béni. All rights reserved.
+          © 2022 Café Béni. All rights reserved.
         </p>
       </div>
     </footer>
