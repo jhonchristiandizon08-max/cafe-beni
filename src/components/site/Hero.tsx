@@ -51,8 +51,8 @@ export function Hero() {
           transition={{ duration: 0.9, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           className="mt-7 text-[2.6rem] leading-[1.05] text-cream sm:text-6xl lg:text-7xl"
         >
-          Brewed with Passion.
-          <span className="block italic text-butter">Shared with Purpose.</span>
+          A Taste of the
+          <span className="block italic text-butter">Blessed Life</span>
         </motion.h1>
 
         <motion.p

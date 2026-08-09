@@ -87,7 +87,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:title", content: "Café Béni — Specialty Coffee, Open 24 Hours" },
       {
         property: "og:description",
-        content: "Brewed with passion. Shared with purpose. Open 24 hours in Skytech IT Park.",
+        content: "A Taste of the Blessed Life — three cafés across Pampanga, open around the clock.",
       },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Café Béni" },

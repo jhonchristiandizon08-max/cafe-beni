@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { menu } from "@/data/menu";
+import { menu, peso, type MenuCategory } from "@/data/menu";
 import { SectionHeading } from "./Reveal";
 import coffeeImg from "@/assets/g-coffee.jpg";
 import foodImg from "@/assets/g-food.jpg";
@@ -11,11 +11,23 @@ const images: Record<string, string> = {
   "non-coffee": coffeeImg,
   tea: coffeeImg,
   blended: coffeeImg,
+  "blended-non-coffee": dessertImg,
   smoothies: dessertImg,
   juices: coffeeImg,
-  food: foodImg,
-  desserts: dessertImg,
+  "barkada-bundle": foodImg,
+  "beni-deals": foodImg,
 };
+
+const imageFor = (c: MenuCategory) => images[c.id] ?? foodImg;
+
+function PriceChip({ label, value }: { label?: string; value: number }) {
+  return (
+    <span className="inline-flex items-center gap-1 rounded-full bg-butter-soft px-3 py-1 text-sm font-semibold text-brown">
+      {label && <span className="text-[0.65rem] tracking-[0.14em] text-brown/70 uppercase">{label}</span>}
+      {peso(value)}
+    </span>
+  );
+}
 
 export function MenuSection() {
   const [active, setActive] = useState(menu[0]!.id);
@@ -26,7 +38,7 @@ export function MenuSection() {
       <SectionHeading
         eyebrow="The Menu"
         title="Crafted cup by cup, plate by plate"
-        description="Eight curated categories, all served around the clock. Prices in Philippine pesos."
+        description="Curated drinks and all-day plates, served around the clock. Prices in Philippine pesos."
       />
 
       <div
@@ -54,45 +66,92 @@ export function MenuSection() {
       </div>
 
       <p className="mt-6 text-center text-sm text-muted-foreground">{category.blurb}</p>
+      {category.note && (
+        <p className="mt-2 text-center text-xs tracking-wide text-sage-deep">{category.note}</p>
+      )}
 
       <AnimatePresence mode="wait">
-        <motion.ul
-          key={category.id}
-          id={`panel-${category.id}`}
-          role="tabpanel"
-          aria-labelledby={`tab-${category.id}`}
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -12 }}
-          transition={{ duration: 0.35 }}
-          className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-        >
-          {category.items.map((item) => (
-            <li key={item.name}>
-              <article className="group h-full overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:shadow-lift">
-                <div className="aspect-4/3 overflow-hidden">
-                  <img
-                    src={images[category.id]}
-                    alt={item.name}
-                    width={900}
-                    height={900}
-                    loading="lazy"
-                    className="size-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
-                </div>
-                <div className="flex items-start justify-between gap-4 p-6">
-                  <div className="min-w-0">
-                    <h3 className="text-lg leading-snug text-brown-deep">{item.name}</h3>
-                    <p className="eyebrow mt-1.5">{category.label}</p>
+        {category.items.length === 0 ? (
+          <motion.div
+            key={`${category.id}-empty`}
+            id={`panel-${category.id}`}
+            role="tabpanel"
+            aria-labelledby={`tab-${category.id}`}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.35 }}
+            className="mt-10 rounded-[1.75rem] border border-dashed border-border bg-card/60 px-8 py-16 text-center"
+          >
+            <p className="font-display text-2xl text-brown-deep">Menu coming soon</p>
+            <p className="mt-3 text-sm text-muted-foreground">
+              Our {category.label.toLowerCase()} selection is being finalised — ask our baristas
+              in-store for today's offerings.
+            </p>
+          </motion.div>
+        ) : (
+          <motion.ul
+            key={category.id}
+            id={`panel-${category.id}`}
+            role="tabpanel"
+            aria-labelledby={`tab-${category.id}`}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.35 }}
+            className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+          >
+            {category.items.map((item) => (
+              <li key={item.name}>
+                <article className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:shadow-lift">
+                  <div className="aspect-4/3 overflow-hidden">
+                    <img
+                      src={imageFor(category)}
+                      alt={item.name}
+                      width={900}
+                      height={900}
+                      loading="lazy"
+                      className="size-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
                   </div>
-                  <p className="shrink-0 rounded-full bg-butter-soft px-3 py-1 text-sm font-semibold text-brown">
-                    ₱{item.price}
-                  </p>
-                </div>
-              </article>
-            </li>
-          ))}
-        </motion.ul>
+                  <div className="flex flex-1 flex-col gap-4 p-6">
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="min-w-0">
+                        <h3 className="text-lg leading-snug text-brown-deep">{item.name}</h3>
+                        <p className="eyebrow mt-1.5">{category.label}</p>
+                      </div>
+                      {item.price !== undefined && (
+                        <div className="shrink-0">
+                          <PriceChip value={item.price} />
+                        </div>
+                      )}
+                    </div>
+
+                    {item.includes && (
+                      <ul className="space-y-1.5 text-sm text-muted-foreground">
+                        {item.includes.map((inc) => (
+                          <li key={inc} className="flex gap-2">
+                            <span aria-hidden="true" className="text-sage-deep">
+                              ·
+                            </span>
+                            {inc}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+
+                    {(item.hot !== undefined || item.iced !== undefined) && (
+                      <div className="mt-auto flex flex-wrap gap-2">
+                        {item.hot !== undefined && <PriceChip label="Hot" value={item.hot} />}
+                        {item.iced !== undefined && <PriceChip label="Iced" value={item.iced} />}
+                      </div>
+                    )}
+                  </div>
+                </article>
+              </li>
+            ))}
+          </motion.ul>
+        )}
       </AnimatePresence>
     </section>
   );

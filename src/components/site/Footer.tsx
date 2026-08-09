@@ -37,7 +37,7 @@ export function Footer() {
             <span className="font-display text-xl text-cream">Café Béni</span>
           </div>
           <p className="mt-5 max-w-xs text-sm leading-relaxed">
-            Brewed with passion. Shared with purpose. Three cozy cafés across Pampanga.
+            A Taste of the Blessed Life. Three cozy cafés across Pampanga.
           </p>
           <ul className="mt-6 flex gap-3">
             {socials.map((s) => (
