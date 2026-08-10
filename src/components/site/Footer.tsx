@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
-import { Coffee, Facebook, Instagram, Navigation } from "lucide-react";
+import { Facebook, Instagram, Navigation } from "lucide-react";
+import logoAsset from "@/assets/cafe-beni-logo.png.asset.json";
 import { toast } from "sonner";
 import { branches, directionsUrl, SOCIALS } from "@/data/branches";
 
@@ -31,9 +32,14 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-20 lg:grid-cols-4 lg:px-8">
         <div>
           <div className="flex items-center gap-3">
-            <span className="grid size-10 place-items-center rounded-full bg-butter text-brown-deep">
-              <Coffee className="size-5" aria-hidden="true" />
-            </span>
+            <img
+              src={logoAsset.url}
+              alt=""
+              aria-hidden="true"
+              width={40}
+              height={40}
+              className="size-10 shrink-0 object-contain"
+            />
             <span className="font-display text-xl text-cream">Café Béni</span>
           </div>
           <p className="mt-5 max-w-xs text-sm leading-relaxed">
