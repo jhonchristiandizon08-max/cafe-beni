@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { menu, peso, type MenuCategory } from "@/data/menu";
+import { menu, peso, type MenuSectionGroup } from "@/data/menu";
 import { SectionHeading } from "./Reveal";
 import coffeeImg from "@/assets/g-coffee.jpg";
 import foodImg from "@/assets/g-food.jpg";
@@ -18,7 +18,7 @@ const images: Record<string, string> = {
   "beni-deals": foodImg,
 };
 
-const imageFor = (c: MenuCategory) => images[c.id] ?? foodImg;
+const imageFor = (s: MenuSectionGroup) => images[s.id] ?? foodImg;
 
 function PriceChip({ label, value }: { label?: string; value: number }) {
   return (
@@ -32,6 +32,7 @@ function PriceChip({ label, value }: { label?: string; value: number }) {
 export function MenuSection() {
   const [active, setActive] = useState(menu[0]!.id);
   const category = menu.find((c) => c.id === active)!;
+  const showHeadings = category.sections.length > 1;
 
   return (
     <section id="menu" className="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-32">
@@ -71,87 +72,96 @@ export function MenuSection() {
       )}
 
       <AnimatePresence mode="wait">
-        {category.items.length === 0 ? (
-          <motion.div
-            key={`${category.id}-empty`}
-            id={`panel-${category.id}`}
-            role="tabpanel"
-            aria-labelledby={`tab-${category.id}`}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.35 }}
-            className="mt-10 rounded-[1.75rem] border border-dashed border-border bg-card/60 px-8 py-16 text-center"
-          >
-            <p className="font-display text-2xl text-brown-deep">Menu coming soon</p>
-            <p className="mt-3 text-sm text-muted-foreground">
-              Our {category.label.toLowerCase()} selection is being finalised — ask our baristas
-              in-store for today's offerings.
-            </p>
-          </motion.div>
-        ) : (
-          <motion.ul
-            key={category.id}
-            id={`panel-${category.id}`}
-            role="tabpanel"
-            aria-labelledby={`tab-${category.id}`}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.35 }}
-            className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
-          >
-            {category.items.map((item) => (
-              <li key={item.name}>
-                <article className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:shadow-lift">
-                  <div className="aspect-4/3 overflow-hidden">
-                    <img
-                      src={imageFor(category)}
-                      alt={item.name}
-                      width={900}
-                      height={900}
-                      loading="lazy"
-                      className="size-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col gap-4 p-6">
-                    <div className="flex items-start justify-between gap-4">
-                      <div className="min-w-0">
-                        <h3 className="text-lg leading-snug text-brown-deep">{item.name}</h3>
-                        <p className="eyebrow mt-1.5">{category.label}</p>
-                      </div>
-                      {item.price !== undefined && (
-                        <div className="shrink-0">
-                          <PriceChip value={item.price} />
+        <motion.div
+          key={category.id}
+          id={`panel-${category.id}`}
+          role="tabpanel"
+          aria-labelledby={`tab-${category.id}`}
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -12 }}
+          transition={{ duration: 0.35 }}
+          className="space-y-14"
+        >
+          {category.sections.map((section) => (
+            <div key={section.id}>
+              {showHeadings && (
+                <div className="mt-14 text-center">
+                  <h3 className="font-display text-2xl text-brown-deep sm:text-3xl">
+                    {section.label}
+                  </h3>
+                  {section.blurb && (
+                    <p className="mt-2 text-sm text-muted-foreground">{section.blurb}</p>
+                  )}
+                </div>
+              )}
+
+              {section.items.length === 0 ? (
+                <div className="mt-10 rounded-[1.75rem] border border-dashed border-border bg-card/60 px-8 py-16 text-center">
+                  <p className="font-display text-2xl text-brown-deep">Menu coming soon</p>
+                  <p className="mt-3 text-sm text-muted-foreground">
+                    Our {section.label.toLowerCase()} selection is being finalised — ask our baristas
+                    in-store for today's offerings.
+                  </p>
+                </div>
+              ) : (
+                <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                  {section.items.map((item) => (
+                    <li key={item.name}>
+                      <article className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:shadow-lift">
+                        <div className="aspect-4/3 overflow-hidden">
+                          <img
+                            src={imageFor(section)}
+                            alt={item.name}
+                            width={900}
+                            height={900}
+                            loading="lazy"
+                            className="size-full object-cover transition-transform duration-700 group-hover:scale-110"
+                          />
                         </div>
-                      )}
-                    </div>
+                        <div className="flex flex-1 flex-col gap-4 p-6">
+                          <div className="flex items-start justify-between gap-4">
+                            <div className="min-w-0">
+                              <h4 className="text-lg leading-snug text-brown-deep">{item.name}</h4>
+                              <p className="eyebrow mt-1.5">{section.label}</p>
+                            </div>
+                            {item.price !== undefined && (
+                              <div className="shrink-0">
+                                <PriceChip value={item.price} />
+                              </div>
+                            )}
+                          </div>
 
-                    {item.includes && (
-                      <ul className="space-y-1.5 text-sm text-muted-foreground">
-                        {item.includes.map((inc) => (
-                          <li key={inc} className="flex gap-2">
-                            <span aria-hidden="true" className="text-sage-deep">
-                              ·
-                            </span>
-                            {inc}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
+                          {item.includes && (
+                            <ul className="space-y-1.5 text-sm text-muted-foreground">
+                              {item.includes.map((inc) => (
+                                <li key={inc} className="flex gap-2">
+                                  <span aria-hidden="true" className="text-sage-deep">
+                                    ·
+                                  </span>
+                                  {inc}
+                                </li>
+                              ))}
+                            </ul>
+                          )}
 
-                    {(item.hot !== undefined || item.iced !== undefined) && (
-                      <div className="mt-auto flex flex-wrap gap-2">
-                        {item.hot !== undefined && <PriceChip label="Hot" value={item.hot} />}
-                        {item.iced !== undefined && <PriceChip label="Iced" value={item.iced} />}
-                      </div>
-                    )}
-                  </div>
-                </article>
-              </li>
-            ))}
-          </motion.ul>
-        )}
+                          {(item.hot !== undefined || item.iced !== undefined) && (
+                            <div className="mt-auto flex flex-wrap gap-2">
+                              {item.hot !== undefined && <PriceChip label="Hot" value={item.hot} />}
+                              {item.iced !== undefined && (
+                                <PriceChip label="Iced" value={item.iced} />
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      </article>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))}
+        </motion.div>
       </AnimatePresence>
     </section>
   );
