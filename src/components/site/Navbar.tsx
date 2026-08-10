@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Menu as MenuIcon, X, Coffee } from "lucide-react";
+import { Menu as MenuIcon, X } from "lucide-react";
+import logoAsset from "@/assets/cafe-beni-logo.png.asset.json";
 
 const links = [
   { href: "/#home", label: "Home" },
@@ -35,9 +36,13 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
         className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 lg:px-8"
       >
         <a href="/#home" className="flex min-w-0 items-center gap-3">
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brown text-butter">
-            <Coffee className="size-5" aria-hidden="true" />
-          </span>
+          <img
+            src={logoAsset.url}
+            alt="Café Béni logo"
+            width={40}
+            height={40}
+            className="size-10 shrink-0 object-contain"
+          />
           <span className="min-w-0">
             <span
               className={`block font-display text-lg leading-none ${scrolled ? "text-brown-deep" : "text-cream"}`}
