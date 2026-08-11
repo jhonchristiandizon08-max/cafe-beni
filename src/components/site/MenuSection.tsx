@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { Search, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { menu, peso, type MenuSectionGroup } from "@/data/menu";
+import { menu, peso, type MenuItem, type MenuSectionGroup } from "@/data/menu";
 import { SectionHeading } from "./Reveal";
 import coffeeImg from "@/assets/g-coffee.jpg";
 import foodImg from "@/assets/g-food.jpg";
