@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { Search, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { menu, peso, type MenuSectionGroup } from "@/data/menu";
+import { menu, peso, type MenuItem, type MenuSectionGroup } from "@/data/menu";
 import { SectionHeading } from "./Reveal";
 import coffeeImg from "@/assets/g-coffee.jpg";
 import foodImg from "@/assets/g-food.jpg";
@@ -30,9 +31,81 @@ function PriceChip({ label, value }: { label?: string; value: number }) {
 }
 
 export function MenuSection() {
+  return <MenuSectionInner />;
+}
+
+function ItemCard({ item, section }: { item: MenuItem; section: MenuSectionGroup }) {
+  return (
+    <article className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:shadow-lift">
+      <div className="aspect-4/3 overflow-hidden">
+        <img
+          src={imageFor(section)}
+          alt={item.name}
+          width={900}
+          height={900}
+          loading="lazy"
+          className="size-full object-cover transition-transform duration-700 group-hover:scale-110"
+        />
+      </div>
+      <div className="flex flex-1 flex-col gap-4 p-6">
+        <div className="flex items-start justify-between gap-4">
+          <div className="min-w-0">
+            <h4 className="text-lg leading-snug text-brown-deep">{item.name}</h4>
+            <p className="eyebrow mt-1.5">{section.label}</p>
+          </div>
+          {item.price !== undefined && (
+            <div className="shrink-0">
+              <PriceChip value={item.price} />
+            </div>
+          )}
+        </div>
+
+        {item.includes && (
+          <ul className="space-y-1.5 text-sm text-muted-foreground">
+            {item.includes.map((inc) => (
+              <li key={inc} className="flex gap-2">
+                <span aria-hidden="true" className="text-sage-deep">
+                  ·
+                </span>
+                {inc}
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {(item.hot !== undefined || item.iced !== undefined) && (
+          <div className="mt-auto flex flex-wrap gap-2">
+            {item.hot !== undefined && <PriceChip label="Hot" value={item.hot} />}
+            {item.iced !== undefined && <PriceChip label="Iced" value={item.iced} />}
+          </div>
+        )}
+      </div>
+    </article>
+  );
+}
+
+function MenuSectionInner() {
   const [active, setActive] = useState(menu[0]!.id);
+  const [query, setQuery] = useState("");
   const category = menu.find((c) => c.id === active)!;
   const showHeadings = category.sections.length > 1;
+
+  const q = query.trim().toLowerCase();
+  const results = useMemo(() => {
+    if (!q) return [];
+    return menu.flatMap((c) =>
+      c.sections.flatMap((s) =>
+        s.items
+          .filter(
+            (i) =>
+              i.name.toLowerCase().includes(q) ||
+              s.label.toLowerCase().includes(q) ||
+              c.label.toLowerCase().includes(q),
+          )
+          .map((item) => ({ item, section: s })),
+      ),
+    );
+  }, [q]);
 
   return (
     <section id="menu" className="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-32">
@@ -42,10 +115,51 @@ export function MenuSection() {
         description="Curated drinks and all-day plates, served around the clock. Prices in Philippine pesos."
       />
 
+      <div className="mx-auto mt-10 flex max-w-md items-center gap-2 rounded-full border border-border bg-card px-4 shadow-soft focus-within:border-sage">
+        <Search aria-hidden="true" className="size-4 shrink-0 text-sage-deep" />
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search the menu…"
+          aria-label="Search the menu"
+          className="min-h-11 w-full bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
+        />
+        {query && (
+          <button
+            type="button"
+            onClick={() => setQuery("")}
+            aria-label="Clear search"
+            className="shrink-0 rounded-full p-1 text-muted-foreground transition-colors hover:text-brown"
+          >
+            <X className="size-4" />
+          </button>
+        )}
+      </div>
+
+      {q ? (
+        <div className="mt-10">
+          <p className="text-center text-sm text-muted-foreground">
+            {results.length === 0
+              ? `No menu items match “${query.trim()}”.`
+              : `${results.length} item${results.length === 1 ? "" : "s"} match “${query.trim()}”.`}
+          </p>
+          {results.length > 0 && (
+            <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {results.map(({ item, section }) => (
+                <li key={`${section.id}-${item.name}`}>
+                  <ItemCard item={item} section={section} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ) : (
+        <>
       <div
         role="tablist"
         aria-label="Menu categories"
-        className="mt-12 flex flex-wrap justify-center gap-2"
+        className="mt-8 flex flex-wrap justify-center gap-2"
       >
         {menu.map((c) => (
           <button
@@ -108,53 +222,7 @@ export function MenuSection() {
                 <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                   {section.items.map((item) => (
                     <li key={item.name}>
-                      <article className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:shadow-lift">
-                        <div className="aspect-4/3 overflow-hidden">
-                          <img
-                            src={imageFor(section)}
-                            alt={item.name}
-                            width={900}
-                            height={900}
-                            loading="lazy"
-                            className="size-full object-cover transition-transform duration-700 group-hover:scale-110"
-                          />
-                        </div>
-                        <div className="flex flex-1 flex-col gap-4 p-6">
-                          <div className="flex items-start justify-between gap-4">
-                            <div className="min-w-0">
-                              <h4 className="text-lg leading-snug text-brown-deep">{item.name}</h4>
-                              <p className="eyebrow mt-1.5">{section.label}</p>
-                            </div>
-                            {item.price !== undefined && (
-                              <div className="shrink-0">
-                                <PriceChip value={item.price} />
-                              </div>
-                            )}
-                          </div>
-
-                          {item.includes && (
-                            <ul className="space-y-1.5 text-sm text-muted-foreground">
-                              {item.includes.map((inc) => (
-                                <li key={inc} className="flex gap-2">
-                                  <span aria-hidden="true" className="text-sage-deep">
-                                    ·
-                                  </span>
-                                  {inc}
-                                </li>
-                              ))}
-                            </ul>
-                          )}
-
-                          {(item.hot !== undefined || item.iced !== undefined) && (
-                            <div className="mt-auto flex flex-wrap gap-2">
-                              {item.hot !== undefined && <PriceChip label="Hot" value={item.hot} />}
-                              {item.iced !== undefined && (
-                                <PriceChip label="Iced" value={item.iced} />
-                              )}
-                            </div>
-                          )}
-                        </div>
-                      </article>
+                      <ItemCard item={item} section={section} />
                     </li>
                   ))}
                 </ul>
@@ -163,6 +231,8 @@ export function MenuSection() {
           ))}
         </motion.div>
       </AnimatePresence>
+        </>
+      )}
     </section>
   );
 }
