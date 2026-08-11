@@ -32,8 +32,26 @@ function PriceChip({ label, value }: { label?: string; value: number }) {
 
 export function MenuSection() {
   const [active, setActive] = useState(menu[0]!.id);
+  const [query, setQuery] = useState("");
   const category = menu.find((c) => c.id === active)!;
   const showHeadings = category.sections.length > 1;
+
+  const q = query.trim().toLowerCase();
+  const results = useMemo(() => {
+    if (!q) return [];
+    return menu.flatMap((c) =>
+      c.sections.flatMap((s) =>
+        s.items
+          .filter(
+            (i) =>
+              i.name.toLowerCase().includes(q) ||
+              s.label.toLowerCase().includes(q) ||
+              c.label.toLowerCase().includes(q),
+          )
+          .map((item) => ({ item, section: s })),
+      ),
+    );
+  }, [q]);
 
   return (
     <section id="menu" className="mx-auto max-w-7xl px-5 py-24 lg:px-8 lg:py-32">
@@ -43,10 +61,51 @@ export function MenuSection() {
         description="Curated drinks and all-day plates, served around the clock. Prices in Philippine pesos."
       />
 
+      <div className="mx-auto mt-10 flex max-w-md items-center gap-2 rounded-full border border-border bg-card px-4 shadow-soft focus-within:border-sage">
+        <Search aria-hidden="true" className="size-4 shrink-0 text-sage-deep" />
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search the menu…"
+          aria-label="Search the menu"
+          className="min-h-11 w-full bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
+        />
+        {query && (
+          <button
+            type="button"
+            onClick={() => setQuery("")}
+            aria-label="Clear search"
+            className="shrink-0 rounded-full p-1 text-muted-foreground transition-colors hover:text-brown"
+          >
+            <X className="size-4" />
+          </button>
+        )}
+      </div>
+
+      {q ? (
+        <div className="mt-10">
+          <p className="text-center text-sm text-muted-foreground">
+            {results.length === 0
+              ? `No menu items match “${query.trim()}”.`
+              : `${results.length} item${results.length === 1 ? "" : "s"} match “${query.trim()}”.`}
+          </p>
+          {results.length > 0 && (
+            <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {results.map(({ item, section }) => (
+                <li key={`${section.id}-${item.name}`}>
+                  <ItemCard item={item} section={section} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ) : (
+        <>
       <div
         role="tablist"
         aria-label="Menu categories"
-        className="mt-12 flex flex-wrap justify-center gap-2"
+        className="mt-8 flex flex-wrap justify-center gap-2"
       >
         {menu.map((c) => (
           <button
