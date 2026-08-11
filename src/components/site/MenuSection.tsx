@@ -168,53 +168,7 @@ export function MenuSection() {
                 <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                   {section.items.map((item) => (
                     <li key={item.name}>
-                      <article className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:shadow-lift">
-                        <div className="aspect-4/3 overflow-hidden">
-                          <img
-                            src={imageFor(section)}
-                            alt={item.name}
-                            width={900}
-                            height={900}
-                            loading="lazy"
-                            className="size-full object-cover transition-transform duration-700 group-hover:scale-110"
-                          />
-                        </div>
-                        <div className="flex flex-1 flex-col gap-4 p-6">
-                          <div className="flex items-start justify-between gap-4">
-                            <div className="min-w-0">
-                              <h4 className="text-lg leading-snug text-brown-deep">{item.name}</h4>
-                              <p className="eyebrow mt-1.5">{section.label}</p>
-                            </div>
-                            {item.price !== undefined && (
-                              <div className="shrink-0">
-                                <PriceChip value={item.price} />
-                              </div>
-                            )}
-                          </div>
-
-                          {item.includes && (
-                            <ul className="space-y-1.5 text-sm text-muted-foreground">
-                              {item.includes.map((inc) => (
-                                <li key={inc} className="flex gap-2">
-                                  <span aria-hidden="true" className="text-sage-deep">
-                                    ·
-                                  </span>
-                                  {inc}
-                                </li>
-                              ))}
-                            </ul>
-                          )}
-
-                          {(item.hot !== undefined || item.iced !== undefined) && (
-                            <div className="mt-auto flex flex-wrap gap-2">
-                              {item.hot !== undefined && <PriceChip label="Hot" value={item.hot} />}
-                              {item.iced !== undefined && (
-                                <PriceChip label="Iced" value={item.iced} />
-                              )}
-                            </div>
-                          )}
-                        </div>
-                      </article>
+                      <ItemCard item={item} section={section} />
                     </li>
                   ))}
                 </ul>
@@ -223,6 +177,8 @@ export function MenuSection() {
           ))}
         </motion.div>
       </AnimatePresence>
+        </>
+      )}
     </section>
   );
 }
