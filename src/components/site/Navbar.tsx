@@ -52,7 +52,7 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
             <span
               className={`block text-[0.6rem] tracking-[0.3em] uppercase ${scrolled ? "text-sage-deep" : "text-butter"}`}
             >
-              Open 24 Hours
+              A Taste of the Blessed Life
             </span>
           </span>
         </a>
