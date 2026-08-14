@@ -1,6 +1,7 @@
 import { motion, useScroll, useTransform } from "motion/react";
 import { ArrowRight, MapPin, Star } from "lucide-react";
 import heroImg from "@/assets/hero.jpg";
+import logoAsset from "@/assets/cafe-beni-logo.png.asset.json";
 
 export function Hero() {
   const { scrollY } = useScroll();
@@ -45,11 +46,20 @@ export function Hero() {
           Pampanga
         </motion.p>
 
+        <motion.img
+          src={logoAsset.url}
+          alt="Café Béni logo"
+          initial={{ opacity: 0, scale: 0.92 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-8 h-auto w-[min(75%,22rem)] object-contain sm:w-[min(70%,26rem)] lg:w-[min(60%,30rem)]"
+        />
+
         <motion.h1
           initial={{ opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-7 text-[2.6rem] leading-[1.05] text-cream sm:text-6xl lg:text-7xl"
+          className="mt-7 text-[clamp(2.25rem,6vw,5rem)] leading-[1.05] text-cream"
         >
           A Taste of the
           <span className="block italic text-butter">Blessed Life</span>
@@ -61,8 +71,8 @@ export function Hero() {
           transition={{ duration: 0.9, delay: 0.25 }}
           className="mt-6 max-w-2xl text-base leading-relaxed text-cream/85 sm:text-lg"
         >
-          Experience handcrafted coffee, premium meals, and a cozy atmosphere where every visit
-          feels like home.
+          Experience handcrafted coffee, premium meals, and a cozy atmosphere
+          <br className="hidden sm:block" /> where every visit feels like home.
         </motion.p>
 
         <motion.div
