@@ -39,21 +39,14 @@ export function Navbar({ solid = false }: { solid?: boolean } = {}) {
           <img
             src={logoAsset.url}
             alt="Café Béni logo"
-            width={40}
-            height={40}
-            className="size-10 shrink-0 object-contain"
+            width={64}
+            height={64}
+            className="size-12 shrink-0 object-contain sm:size-14 lg:size-16"
           />
-          <span className="min-w-0">
-            <span
-              className={`block font-display text-lg leading-none ${scrolled ? "text-brown-deep" : "text-cream"}`}
-            >
-              Café Béni
-            </span>
-            <span
-              className={`block text-[0.6rem] tracking-[0.3em] uppercase ${scrolled ? "text-sage-deep" : "text-butter"}`}
-            >
-              A Taste of the Blessed Life
-            </span>
+          <span
+            className={`min-w-0 font-display text-xl leading-none sm:text-2xl ${scrolled ? "text-brown-deep" : "text-cream"}`}
+          >
+            Café Béni
           </span>
         </a>
 
