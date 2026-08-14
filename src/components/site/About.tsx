@@ -36,7 +36,7 @@ export function About() {
               className="size-full object-cover"
             />
           </div>
-          <div className="absolute -bottom-10 -right-4 hidden w-48 overflow-hidden rounded-[1.5rem] border-4 border-background shadow-lift sm:block lg:-right-10 lg:w-60">
+          <div className="absolute -bottom-12 -right-6 hidden w-64 overflow-hidden rounded-[1.5rem] border-4 border-background shadow-lift sm:block lg:-right-14 lg:w-80">
             <img
               src={workspace}
               alt="Wooden display shelf with Café Béni mugs, tumblers and takeaway cups beside a palm plant"
