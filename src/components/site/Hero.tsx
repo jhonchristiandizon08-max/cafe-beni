@@ -11,8 +11,8 @@ export function Hero() {
     <section id="home" className="relative isolate min-h-dvh overflow-hidden">
       <motion.div style={{ y }} className="absolute inset-0 -z-10 scale-110">
         <img
-          src={heroImg}
-          alt="Warm interior of Café Béni at golden hour with a barista pouring coffee"
+          src={heroImg.url}
+          alt="Cozy interior of Café Béni with warm lighting, green booth seating and woven chairs"
           width={1920}
           height={1280}
           className="size-full object-cover"
