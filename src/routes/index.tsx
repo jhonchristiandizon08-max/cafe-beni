@@ -68,7 +68,6 @@ function Index() {
         <Gallery />
         <Testimonials />
         <Branches />
-        <Visit />
         <Contact />
       </main>
       <Footer />
