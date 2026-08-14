@@ -1,6 +1,9 @@
 import { Reveal, SectionHeading } from "./Reveal";
-import interior from "@/assets/g-interior.jpg";
-import workspace from "@/assets/g-workspace.jpg";
+import interiorAsset from "@/assets/our-story-landscape.jpg.asset.json";
+import workspaceAsset from "@/assets/our-story-portrait.jpg.asset.json";
+
+const interior = interiorAsset.url;
+const workspace = workspaceAsset.url;
 
 const stats = [
   { value: "4.4", label: "Guest rating" },
@@ -26,7 +29,7 @@ export function About() {
           <div className="overflow-hidden rounded-[2rem] shadow-lift">
             <img
               src={interior}
-              alt="Sunlit minimalist interior of Café Béni with coffee bags on wooden shelves"
+              alt="Café Béni dining area with green booth seating, rattan chairs and a lush indoor planter"
               width={1200}
               height={900}
               loading="lazy"
@@ -36,7 +39,7 @@ export function About() {
           <div className="absolute -bottom-10 -right-4 hidden w-48 overflow-hidden rounded-[1.5rem] border-4 border-background shadow-lift sm:block lg:-right-10 lg:w-60">
             <img
               src={workspace}
-              alt="Quiet corner table with a laptop and plants"
+              alt="Wooden display shelf with Café Béni mugs, tumblers and takeaway cups beside a palm plant"
               width={900}
               height={1100}
               loading="lazy"
