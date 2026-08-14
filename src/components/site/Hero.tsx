@@ -1,6 +1,6 @@
 import { motion, useScroll, useTransform } from "motion/react";
 import { ArrowRight, MapPin, Star } from "lucide-react";
-import heroImg from "@/assets/hero.jpg";
+import heroImg from "@/assets/home-background.jpg.asset.json";
 
 export function Hero() {
   const { scrollY } = useScroll();
