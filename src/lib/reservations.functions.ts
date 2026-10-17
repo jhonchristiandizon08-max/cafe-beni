@@ -13,7 +13,7 @@ export const reservationSchema = z.object({
 });
 
 export const submitReservation = createServerFn({ method: "POST" })
-  .inputValidator((d: unknown) => reservationSchema.parse(d))
+  .validator((d: unknown) => reservationSchema.parse(d))
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: row, error } = await supabaseAdmin
