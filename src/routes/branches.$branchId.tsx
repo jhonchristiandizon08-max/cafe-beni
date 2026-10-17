@@ -5,6 +5,7 @@ import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
 import { MobileBar } from "@/components/site/MobileBar";
 import { MenuSection } from "@/components/site/MenuSection";
+import { Gallery } from "@/components/site/Gallery";
 import { Reveal, SectionHeading } from "@/components/site/Reveal";
 import { StatusBadge } from "@/components/site/BranchCard";
 import { ReservationForm } from "@/components/site/ReservationForm";
@@ -99,6 +100,8 @@ function BranchPage() {
         </section>
 
         <MenuSection />
+
+        <Gallery branchId={b.id} />
 
         <section id="reserve" className="mx-auto max-w-5xl px-5 py-24 lg:px-8">
           <SectionHeading eyebrow="Reservations" title={`Reserve at ${b.shortName}`} description="Send a request and the branch team will confirm your table." />

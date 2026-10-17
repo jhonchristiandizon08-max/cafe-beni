@@ -1,43 +1,55 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
 import { SectionHeading } from "./Reveal";
-import gCoffee from "@/assets/g-coffee.jpg";
-import gDessert from "@/assets/g-dessert.jpg";
-import gWorkspace from "@/assets/g-workspace.jpg";
-import gNight from "@/assets/g-night.jpg";
-import gInterior from "@/assets/g-interior.jpg";
-import gPeople from "@/assets/g-people.jpg";
-import gFood from "@/assets/g-food.jpg";
-import hero from "@/assets/hero.jpg";
+import { galleryShots } from "@/data/gallery";
+import { branches } from "@/data/branches";
 
-const shots = [
-  { src: gCoffee, alt: "Latte art in a cream ceramic cup", tag: "Coffee" },
-  { src: gInterior, alt: "Sunlit café interior with arched windows", tag: "Interior" },
-  { src: gDessert, alt: "Slice of Basque burnt cheesecake", tag: "Desserts" },
-  { src: gWorkspace, alt: "Quiet workspace corner with laptop", tag: "Workspace" },
-  { src: gNight, alt: "Outdoor seating at night under string lights", tag: "Night ambiance" },
-  { src: gPeople, alt: "Two friends laughing over coffee", tag: "Customers" },
-  { src: gFood, alt: "Grilled sandwich with side salad", tag: "Food" },
-  { src: hero, alt: "Barista pouring coffee at golden hour", tag: "Outdoor seating" },
-];
-
-export function Gallery() {
+export function Gallery({ branchId }: { branchId?: string }) {
   const [lightbox, setLightbox] = useState<number | null>(null);
+  const [active, setActive] = useState<string>("all");
+  const filter = branchId ?? active;
+  const shots = useMemo(
+    () => (filter === "all" ? galleryShots : galleryShots.filter((s) => s.branchId === filter)),
+    [filter],
+  );
+  const branch = branchId ? branches.find((b) => b.id === branchId) : undefined;
+  const tabs = [{ id: "all", label: "All Branches" }, ...branches.map((b) => ({ id: b.id, label: b.shortName }))];
 
   return (
     <section id="gallery" className="bg-cream py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHeading
           eyebrow="Gallery"
-          title="Moments from the room"
+          title={branch ? `Moments at ${branch.shortName}` : "Moments from the room"}
           description="Coffee, desserts, quiet corners and the golden-hour glow that regulars come back for."
         />
 
-        <div className="mt-14 columns-1 gap-5 sm:columns-2 lg:columns-3 [&>*]:mb-5">
+        {!branchId && (
+          <div role="tablist" aria-label="Choose a branch gallery" className="mt-10 flex flex-wrap justify-center gap-2">
+            {tabs.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                role="tab"
+                aria-selected={active === t.id}
+                onClick={() => setActive(t.id)}
+                className={`min-h-10 rounded-full border px-5 text-sm font-medium transition-colors ${
+                  active === t.id
+                    ? "border-sage bg-sage text-cream"
+                    : "border-border bg-card text-brown-deep hover:bg-butter-soft"
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+        )}
+
+        <div key={filter} className="mt-12 columns-1 gap-5 sm:columns-2 lg:columns-3 [&>*]:mb-5">
           {shots.map((s, i) => (
             <motion.button
-              key={s.alt}
+              key={s.src + s.alt}
               type="button"
               onClick={() => setLightbox(i)}
               initial={{ opacity: 0, y: 20 }}
@@ -64,7 +76,7 @@ export function Gallery() {
       </div>
 
       <AnimatePresence>
-        {lightbox !== null && (
+        {lightbox !== null && shots[lightbox] && (
           <motion.div
             role="dialog"
             aria-modal="true"
@@ -87,8 +99,8 @@ export function Gallery() {
               initial={{ scale: 0.95 }}
               animate={{ scale: 1 }}
               exit={{ scale: 0.95 }}
-              src={shots[lightbox]!.src}
-              alt={shots[lightbox]!.alt}
+              src={shots[lightbox].src}
+              alt={shots[lightbox].alt}
               className="max-h-[85dvh] w-auto rounded-[1.5rem] object-contain shadow-lift"
             />
           </motion.div>
