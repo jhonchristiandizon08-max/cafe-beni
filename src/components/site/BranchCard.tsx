@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { Check, Clock, Copy, Facebook, MapPin, Navigation, Phone, Star } from "lucide-react";
 import { toast } from "sonner";
@@ -194,6 +195,14 @@ export function BranchCard({
             </button>
           )}
         </div>
+
+        <Link
+          to="/branches/$branchId"
+          params={{ branchId: branch.id }}
+          className="inline-flex min-h-11 items-center justify-center rounded-full bg-sage px-4 text-sm font-semibold text-cream transition-transform duration-300 hover:-translate-y-0.5 hover:bg-sage-deep"
+        >
+          Visit Branch Page
+        </Link>
 
         {onViewOnMap && (
           <button
